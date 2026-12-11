@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>МойкаУчёт — рекламный ролик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Rubik:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #000; overflow: hidden; }
+body { font-family: Inter, sans-serif; color: #fff; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0F2A3F; transform-origin: 0 0; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; will-change: transform; }
+.abs { position: absolute; }
+.h { font-family: Rubik, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.02; }
+.center { left: 0; right: 0; text-align: center; }
+
+/* ---------- Сцена 1: тетрадка ---------- */
+#s1 { background:
+  radial-gradient(120% 80% at 50% 45%, transparent 40%, rgba(40, 20, 0, .45)),
+  repeating-linear-gradient(92deg, rgba(60, 30, 0, .05) 0 3px, transparent 3px 26px),
+  linear-gradient(160deg, #D2B088, #A77F55); }
+#s1cam { inset: 0; transform-origin: 540px 1100px; }
+.note {
+  left: 110px; top: 560px; width: 860px; height: 1000px; border-radius: 10px;
+  background: repeating-linear-gradient(180deg, transparent 0 90px, #A9CBE8 90px 92px) 0 48px / 100% 100% no-repeat, #FFFDF5;
+  box-shadow: 0 40px 80px rgba(50, 25, 0, .45), 0 4px 10px rgba(0, 0, 0, .2);
+}
+.note::before { content: ""; position: absolute; left: 118px; top: 0; bottom: 0; width: 3px; background: #F08A8A; }
+.rings { position: absolute; top: -22px; left: 60px; right: 60px; display: flex; justify-content: space-between; }
+.rings i { width: 26px; height: 54px; border-radius: 14px; border: 6px solid #8C9298; background: transparent; }
+.nl { position: absolute; left: 150px; font-family: Caveat, cursive; font-weight: 700; font-size: 60px; color: #1F3F95; white-space: nowrap; line-height: 92px; }
+.nl .red { color: #D62D2D; }
+.nl s { text-decoration-color: #D62D2D; text-decoration-thickness: 6px; }
+.stain { position: absolute; right: 70px; bottom: 80px; width: 210px; height: 210px; border-radius: 50%; border: 14px solid rgba(120, 70, 20, .18); box-shadow: inset 0 0 20px rgba(120, 70, 20, .12); }
+.stamp {
+  font-family: Rubik; font-weight: 900; font-size: 96px; color: #E5484D; border: 10px solid #E5484D; border-radius: 18px;
+  padding: 4px 34px; letter-spacing: .04em; mix-blend-mode: multiply;
+}
+.calc { left: 660px; top: 1390px; width: 330px; height: 450px; border-radius: 34px; background: linear-gradient(160deg, #3A4452, #222A35); padding: 26px; box-shadow: 0 30px 60px rgba(0, 0, 0, .4); }
+.calc .disp { height: 96px; border-radius: 14px; background: #B9C9A4; color: #2A3324; font-family: Rubik; font-weight: 700; font-size: 52px; text-align: right; padding: 14px 18px; }
+.calc .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+.calc .keys i { height: 52px; border-radius: 12px; background: #4C5868; }
+.calc .keys i.o { background: #E5904D; }
+#hk1 { top: 250px; color: #0F2A3F; font-size: 92px; }
+#hk2 { top: 362px; left: 50%; margin-left: -330px; width: 660px; text-align: center; font-size: 104px; color: #fff; background: #E5484D; border-radius: 22px; padding: 6px 0 14px; transform-origin: center; box-shadow: 0 18px 40px rgba(150, 20, 20, .35); }
+
+/* ---------- Пена (переход) ---------- */
+#foam { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 50; }
+.blob { position: absolute; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0, #fff 42%, #E6F6FD 68%, #C7E7F7 100%); box-shadow: inset -12px -16px 34px rgba(30, 155, 215, .16); }
+#jet { left: 330px; top: 1525px; width: 2300px; height: 70px; border-radius: 40px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, #fff 0%, #E2F6FF 30%, rgba(191, 234, 255, .6) 70%, rgba(191, 234, 255, 0) 100%); filter: blur(2px); }
+#gun { left: 0; top: 0; width: 1080px; height: 1920px; }
+
+/* ---------- Сцена 3: логотип ---------- */
+#s3 { background: radial-gradient(90% 60% at 50% 38%, #1D5378 0%, #12324B 55%, #0B2133 100%); }
+#s3logo { left: 400px; top: 500px; width: 280px; height: 280px; }
+#s3title { top: 840px; font-size: 168px; }
+#s3title .ch { display: inline-block; }
+#s3title .b { color: #5BC4EA; }
+#s3tag { top: 1070px; font-size: 70px; color: #D6E7F2; font-weight: 700; }
+#s3tag b { color: #5BC4EA; }
+.pills { top: 1330px; display: flex; justify-content: center; gap: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 60px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .14); font-size: 34px; font-weight: 700; color: #fff; }
+.pill svg { color: #5BC4EA; }
+.shine { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.shine::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: var(--sx, -60%); background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-18deg); }
+
+/* Пузыри */
+.bub { position: absolute; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .75), rgba(91, 196, 234, .16) 45%, rgba(91, 196, 234, .04) 70%); border: 2px solid rgba(255, 255, 255, .25); }
+
+/* ---------- Сцена 4: телефон ---------- */
+#s4 { background: radial-gradient(70% 45% at 85% 60%, rgba(91, 196, 234, .25), transparent 70%), radial-gradient(60% 40% at 10% 90%, rgba(30, 155, 215, .25), transparent 70%), linear-gradient(170deg, #0F2A3F, #143E5C); perspective: 2400px; }
+.cap { left: 0; right: 0; top: 215px; text-align: center; }
+.cap .l1 { font-size: 78px; color: #fff; }
+.cap .l2 { font-size: 112px; color: #5BC4EA; margin-top: 6px; }
+.phone { left: 220px; top: 520px; width: 640px; height: 1340px; border-radius: 92px; background: linear-gradient(145deg, #2C3B4B, #0A141E); padding: 20px; box-shadow: 0 60px 120px rgba(0, 0, 0, .55), inset 0 0 0 3px #4A5A6B; transform-origin: 50% 60%; }
+.screen { position: relative; width: 600px; height: 1300px; border-radius: 74px; overflow: hidden; background: #F2F6F9; }
+.screen .island { position: absolute; top: 18px; left: 50%; margin-left: -85px; width: 170px; height: 48px; border-radius: 30px; background: #000; z-index: 9; }
+.scroller { position: absolute; left: 0; top: 0; width: 600px; }
+.scroller img { display: block; width: 600px; }
+.scroller img.over { position: absolute; left: 0; top: 0; }
+.bar-top, .bar-nav { position: absolute; left: 0; width: 600px; z-index: 5; }
+.bar-top { top: 0; padding-top: 40px; background: #0F2A3F; }
+.bar-top img, .bar-nav img { display: block; width: 600px; }
+.bar-nav { bottom: 0; }
+.tap { width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255, 255, 255, .55); border: 5px solid #fff; box-shadow: 0 10px 30px rgba(15, 42, 63, .45); z-index: 6; }
+.rip { width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 8px solid #1E9BD7; z-index: 6; }
+.ring { border: 7px solid #1E9BD7; border-radius: 40px; box-shadow: 0 0 0 10px rgba(30, 155, 215, .22); z-index: 6; }
+.toast { left: 30px; right: 30px; z-index: 8; background: #0F2A3F; color: #fff; border-radius: 24px; padding: 22px 26px; font-weight: 700; font-size: 25px; display: flex; gap: 14px; align-items: center; box-shadow: 0 20px 40px rgba(15, 42, 63, .45); }
+.toast svg { color: #5CE0A6; flex-shrink: 0; }
+.lab { z-index: 20; background: #FFC72C; color: #0F2A3F; font-family: Rubik; font-weight: 800; font-size: 40px; padding: 16px 28px; border-radius: 22px; box-shadow: 0 16px 36px rgba(0, 0, 0, .35); white-space: nowrap; }
+.lab::after { content: ""; position: absolute; left: 50%; bottom: -16px; margin-left: -16px; border: 16px solid transparent; border-bottom: 0; border-top-color: #FFC72C; }
+#fly { z-index: 20; font-family: Rubik; font-weight: 900; font-size: 84px; color: #5CE0A6; text-shadow: 0 10px 30px rgba(0, 0, 0, .4); white-space: nowrap; }
+
+/* ---------- Сцена 5: расчёт ---------- */
+#s5 { background: radial-gradient(60% 40% at 100% 0%, #D8EEFA, transparent 70%), #F2F6F9; color: #0F2A3F; border-radius: 60px 60px 0 0; box-shadow: 0 -30px 80px rgba(0, 0, 0, .35); }
+#s5 .t1 { top: 235px; font-size: 84px; }
+#s5 .t2 { top: 330px; font-size: 84px; color: #1E9BD7; }
+.card { background: #fff; border-radius: 40px; box-shadow: 0 20px 50px rgba(15, 42, 63, .1); }
+#totalCard { left: 90px; top: 500px; width: 900px; height: 270px; padding: 40px 50px; }
+#totalCard small { display: block; font-size: 34px; font-weight: 600; color: #5E7387; }
+#totalCard .big { font-family: Rubik; font-weight: 900; font-size: 140px; line-height: 1.05; }
+#totalCard .big span { font-size: 56px; color: #5E7387; }
+#totalCard .cars { position: absolute; right: 50px; top: 46px; font-family: Rubik; font-weight: 700; font-size: 36px; background: #E6F5FC; color: #0F7CB3; padding: 10px 22px; border-radius: 40px; }
+#split { left: 90px; top: 810px; width: 900px; height: 150px; border-radius: 34px; background: #E4ECF2; overflow: hidden; }
+#split div { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 30px; white-space: nowrap; overflow: hidden; }
+#spW { left: 0; background: linear-gradient(90deg, #5BC4EA, #1E9BD7); color: #fff; }
+#spA { right: 0; background: #0F2A3F; color: #fff; align-items: flex-end; }
+#split small { font-size: 28px; font-weight: 600; opacity: .85; }
+#split b { font-family: Rubik; font-size: 58px; font-weight: 800; }
+.row5 { left: 90px; width: 900px; height: 116px; padding: 0 34px; display: flex; align-items: center; gap: 24px; }
+.ava { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-family: Rubik; font-weight: 800; font-size: 30px; color: #fff; flex-shrink: 0; }
+.row5 .nm { flex: 1; font-size: 36px; font-weight: 700; }
+.row5 .nm small { display: block; font-size: 26px; font-weight: 500; color: #5E7387; }
+.row5 .pay { text-align: right; font-family: Rubik; font-weight: 800; font-size: 46px; color: #12A266; }
+.row5 .pay small { display: block; font-family: Inter; font-size: 24px; font-weight: 600; color: #5E7387; }
+#okStamp { left: 0; right: 0; top: 1460px; text-align: center; }
+#okStamp span { display: inline-flex; align-items: center; gap: 18px; font-family: Rubik; font-weight: 900; font-size: 64px; color: #12A266; border: 9px solid #12A266; border-radius: 26px; padding: 8px 36px; }
+
+/* ---------- Сцена 6: возможности ---------- */
+#s6edge { position: absolute; inset: 0; background: #5BC4EA; display: none; z-index: 1; }
+#s6 { background: radial-gradient(70% 50% at 50% 0%, #1D5378, transparent 70%), #0F2A3F; z-index: 2; }
+#s6 .eye { top: 230px; font-size: 34px; font-weight: 700; letter-spacing: .2em; color: #5BC4EA; text-transform: uppercase; }
+#s6 .t { top: 290px; font-size: 96px; }
+.fcard { width: 450px; height: 340px; padding: 36px; color: #0F2A3F; }
+.fcard .ic { width: 96px; height: 96px; border-radius: 28px; display: grid; place-items: center; margin-bottom: 26px; }
+.fcard b { display: block; font-family: Rubik; font-size: 42px; font-weight: 800; line-height: 1.05; }
+.fcard p { font-size: 27px; color: #5E7387; margin-top: 10px; line-height: 1.3; }
+#chart6 { left: 75px; top: 1240px; width: 930px; height: 330px; padding: 34px 40px; color: #0F2A3F; display: flex; flex-direction: column; }
+#chart6 .hd { display: flex; align-items: center; gap: 16px; font-family: Rubik; font-weight: 800; font-size: 38px; }
+#chart6 .hd span { margin-left: auto; font-size: 30px; color: #12A266; }
+#bars6 { flex: 1; display: flex; align-items: flex-end; gap: 14px; margin-top: 22px; }
+#bars6 i { flex: 1; border-radius: 12px 12px 6px 6px; background: linear-gradient(180deg, #5BC4EA, #1E9BD7); transform-origin: bottom; }
+#bars6 i:last-child { background: linear-gradient(180deg, #FFD966, #FFC72C); }
+
+/* ---------- Сцена 7: призыв ---------- */
+#s7 { background: radial-gradient(80% 50% at 50% 30%, #3BB3E6, #1E9BD7 50%, #0F7CB3 100%); z-index: 3; }
+#s7 .k1 { top: 250px; font-size: 200px; font-weight: 900; color: #fff; text-shadow: 0 20px 50px rgba(15, 42, 63, .35); }
+#s7 .k2 { top: 450px; font-size: 150px; font-weight: 900; color: #0F2A3F; }
+#s7 .sub { top: 660px; font-size: 42px; font-weight: 600; color: #EAF7FD; line-height: 1.35; }
+#s7scene { left: 70px; top: 820px; width: 940px; }
+#cta { left: 90px; right: 90px; top: 1440px; height: 150px; border-radius: 80px; background: #fff; color: #0F2A3F; display: flex; align-items: center; justify-content: center; gap: 22px; font-family: Rubik; font-weight: 800; font-size: 50px; box-shadow: 0 24px 60px rgba(15, 42, 63, .35); }
+#cta .arr { width: 84px; height: 84px; border-radius: 50%; background: #1E9BD7; color: #fff; display: grid; place-items: center; }
+#contact { top: 1620px; font-size: 40px; font-weight: 700; color: #fff; }
+#s7logo { left: 0; right: 0; top: 1700px; display: flex; justify-content: center; align-items: center; gap: 18px; font-family: Rubik; font-weight: 800; font-size: 56px; }
+#s7logo b { color: #0F2A3F; }
+
+/* Анимации из сайта: струя, капли, пена (кадры перематываются в seek) */
+.scene-svg .jet2 { stroke-dasharray: 7 11; animation: jet .5s linear infinite; }
+@keyframes jet { to { stroke-dashoffset: -18; } }
+.scene-svg .drop { transform-box: fill-box; animation: drop 1.6s ease-in infinite; }
+@keyframes drop { 0% { transform: translateY(-8px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(36px); opacity: 0; } }
+.scene-svg .spray { animation: spray 1.2s ease-in-out infinite alternate; }
+@keyframes spray { from { opacity: .55; } to { opacity: .95; } }
+.scene-svg .suds circle { transform-box: fill-box; transform-origin: center; animation: suds 3s ease-in-out infinite alternate; }
+@keyframes suds { to { transform: scale(1.08); } }
+
+/* Просмотр в браузере */
+#play { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .6); z-index: 100; cursor: pointer; font: 700 28px Inter; color: #fff; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== 1. Тетрадка ===== -->
+  <section class="scene" id="s1">
+    <div class="abs" id="s1cam">
+      <div class="abs note" id="note">
+        <div class="rings">${RINGS}</div>
+        <div class="nl" id="nl0" style="top:140px">24.11 — смена</div>
+        <div class="nl" id="nl1" style="top:232px">Фаридун: 50+50+70+50 = 220</div>
+        <div class="nl" id="nl2" style="top:324px">Сухроб: 70+100+50 = <s>2?0</s></div>
+        <div class="nl" id="nl3" style="top:416px">Бахтиёр: 50+50+70… <span class="red">???</span></div>
+        <div class="nl" id="nl4" style="top:508px">Итого 1310 × 60% = <span class="red">???</span></div>
+        <div class="stain"></div>
+      </div>
+      <div class="abs calc" id="calc"><div class="disp">1310 ÷ ?</div><div class="keys">${KEYS}</div></div>
+      <div class="abs stamp" id="st1" style="left:520px;top:860px">ОШИБКА</div>
+      <div class="abs stamp" id="st2" style="left:320px;top:1150px;font-size:86px">СПОРЫ</div>
+    </div>
+    <div class="abs h center" id="hk1">Всё ещё считаете</div>
+    <div class="abs h" id="hk2">в тетрадке?</div>
+  </section>
+
+  <!-- ===== 3. Логотип ===== -->
+  <section class="scene" id="s3">
+    <div class="abs" id="bub3" style="inset:0"></div>
+    <div class="abs" id="s3logo">${LOGO}</div>
+    <div class="abs h center" id="s3title"></div>
+    <div class="abs center" id="s3tag">Тетрадка → <b>сайт</b> в телефоне</div>
+    <div class="abs center pills" id="s3pills">
+      <span class="pill">${I_CHECK} 2 клика</span><span class="pill">${I_CHECK} Авторасчёт</span><span class="pill">${I_CHECK} Отчёты</span>
+    </div>
+  </section>
+
+  <!-- ===== 4. Как записать машину ===== -->
+  <section class="scene" id="s4">
+    <div class="abs h cap" id="cap1"><div class="l1">Записать машину</div><div class="l2">за 2 клика</div></div>
+    <div class="abs h cap" id="cap2"><div class="l1">Цена подставилась</div><div class="l2">сама</div></div>
+    <div class="abs h cap" id="cap3"><div class="l1">Всё записано —</div><div class="l2">никаких споров</div></div>
+    <div class="abs h cap" id="cap4"><div class="l1">Мойщик видит</div><div class="l2">свой заработок</div></div>
+
+    <div class="abs phone" id="ph1"><div class="screen">
+      <div class="island"></div>
+      <div class="scroller" id="sc1">
+        <img src="screens/shift.png" id="shA">
+        <img src="screens/shift_after.png" id="shB" class="over">
+        <div class="abs ring" id="ring1"></div>
+        <div class="abs ring" id="ring2"></div>
+        <div class="abs rip" id="rip1"></div>
+        <div class="abs rip" id="rip2"></div>
+        <div class="abs tap" id="tap"></div>
+      </div>
+      <div class="bar-top" id="topA"><img src="screens/topbar.png"></div>
+      <div class="bar-nav" id="navA"><img src="screens/nav.png"></div>
+      <div class="abs toast" id="toast">${I_CHECK_BIG}<span id="toastText"></span></div>
+    </div></div>
+
+    <div class="abs phone" id="ph2"><div class="screen">
+      <div class="island"></div>
+      <div class="scroller" style="top:40px"><img src="screens/me.png"></div>
+      <div class="bar-top" style="height:40px"></div>
+    </div></div>
+
+    <div class="abs lab" id="lab1">① Мойщик</div>
+    <div class="abs lab" id="lab2">② Услуга</div>
+    <div class="abs" id="fly"></div>
+  </section>
+
+  <!-- ===== 5. Расчёт ===== -->
+  <section class="scene" id="s5">
+    <div class="abs h center t1" id="t51">Закрыли день —</div>
+    <div class="abs h center t2" id="t52">сайт посчитал сам</div>
+    <div class="abs card" id="totalCard"><small>Выручка за день</small>
+      <div class="big"><b id="cntTotal">0</b> <span>сом.</span></div><div class="cars" id="cntCars">0 машин</div></div>
+    <div class="abs" id="split">
+      <div id="spW"><small>Мойщикам 60%</small><b id="cntW">0</b></div>
+      <div id="spA"><small>Админу 40%</small><b id="cntA">0</b></div>
+    </div>
+    <div class="abs card row5" id="r1" style="top:1000px"><span class="ava" style="background:#EE8A00">ФС</span>
+      <div class="nm">Фаридун<small>8 машин · 460 сом.</small></div><div class="pay">276 сом.<small>к выплате</small></div></div>
+    <div class="abs card row5" id="r2" style="top:1136px"><span class="ava" style="background:#10ABA6">СК</span>
+      <div class="nm">Сухроб<small>8 машин · 480 сом.</small></div><div class="pay">288 сом.<small>к выплате</small></div></div>
+    <div class="abs card row5" id="r3" style="top:1272px"><span class="ava" style="background:#E5484D">БН</span>
+      <div class="nm">Бахтиёр<small>7 машин · 370 сом.</small></div><div class="pay">222 сом.<small>к выплате</small></div></div>
+    <div class="abs" id="okStamp"><span>${I_CHECK_STAMP} Без калькулятора</span></div>
+  </section>
+
+  <!-- ===== 6. Возможности ===== -->
+  <div id="s6edge"></div>
+  <section class="scene" id="s6">
+    <div class="abs center eye" id="e6">А ещё</div>
+    <div class="abs h center t" id="t6">Всё под контролем</div>
+    <div class="abs card fcard" id="f1" style="left:75px;top:480px"><div class="ic" style="background:#E6F5FC;color:#0F7CB3">${I_CHART}</div><b>Отчёты</b><p>За день, неделю и месяц</p></div>
+    <div class="abs card fcard" id="f2" style="left:555px;top:480px"><div class="ic" style="background:#EFEBFE;color:#6E4FF0">${I_WALLET}</div><b>Авансы</b><p>Сами вычитаются из зарплаты</p></div>
+    <div class="abs card fcard" id="f3" style="left:75px;top:850px"><div class="ic" style="background:#FFF2DE;color:#C46F00">${I_RECEIPT}</div><b>Расходы</b><p>Химия, вода, свет — видна чистая прибыль</p></div>
+    <div class="abs card fcard" id="f4" style="left:555px;top:850px"><div class="ic" style="background:#E2F6EC;color:#12A266">${I_HOME}</div><b>Хозяин</b><p>Видит выручку из дома</p></div>
+    <div class="abs card" id="chart6"><div class="hd">${I_CHART_S} Выручка за месяц <span id="cnt6">+0%</span></div><div id="bars6"></div></div>
+  </section>
+
+  <!-- ===== 7. Призыв ===== -->
+  <section class="scene" id="s7">
+    <div class="abs" id="bub7" style="inset:0"></div>
+    <div class="abs h center k1" id="k1"><span style="position:relative;display:inline-block">2 месяца<span class="shine" id="shine7"></span></span></div>
+    <div class="abs h center k2" id="k2">бесплатно</div>
+    <div class="abs center sub" id="sub7">Подключим и настроим сами.<br>Работает в браузере — ничего не нужно устанавливать.</div>
+    <div class="abs scene-svg" id="s7scene">${HERO}</div>
+    <div class="abs" id="cta">Напишите нам <span class="arr">${I_ARROW}</span></div>
+    <div class="abs center" id="contact"></div>
+    <div class="abs" id="s7logo">${LOGO_S}<span>Мойка<b>Учёт</b></span></div>
+  </section>
+
+  <!-- ===== Переход: струя керхера и пена ===== -->
+  <div id="foam">
+    <div class="abs" id="jet"></div>
+    <svg class="abs" id="gun" viewBox="0 0 1080 1920">
+      <g id="gunG">
+        <path d="M-60 1900 C 60 1790, 140 1760, 210 1700" stroke="#161D25" stroke-width="26" fill="none" stroke-linecap="round"/>
+        <path d="M196 1714 l46 -26 l28 64 l-38 20 z" fill="#2B3440"/>
+        <path d="M226 1690 L318 1542" stroke="#3A4550" stroke-width="22" stroke-linecap="round"/>
+        <path d="M312 1552 L334 1518" stroke="#FFC72C" stroke-width="30" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="abs" id="blobs" style="inset:0"></div>
+  </div>
+</div>
+
+<script src="screens/boxes.js"></script>
+<script>
+// Контакты для конца ролика (можно оставить пустым — в рекламе будет кнопка «Написать»)
+const CONFIG = { contact: "" };   // например: "Telegram: @moika_uchet · +992 90 000 00 00"
+const DURATION = 30;
+
+// ===================== Иконки и картинки =====================
+const svgI = (p, s = 48, w = 2.4) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const P = {
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  chart: '<path d="M3 21h18"/><rect x="5" y="11" width="3.2" height="7" rx="1"/><rect x="10.4" y="5" width="3.2" height="13" rx="1"/><rect x="15.8" y="13" width="3.2" height="5" rx="1"/>',
+  wallet: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18v2.5"/><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M16 13.5h2"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  home: '<path d="M4 10 12 3.5 20 10v9.5a1 1 0 0 1-1 1h-4.5V15h-5v5.5H5a1 1 0 0 1-1-1z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const logoSvg = (id) => `<svg width="100%" height="100%" viewBox="0 0 40 40"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BC4EA"/><stop offset="1" stop-color="#1679B8"/></linearGradient></defs>
+  <rect width="40" height="40" rx="11" fill="url(#${id})"/><path d="M20 8.5s8 8.6 8 14.2a8 8 0 0 1-16 0c0-5.6 8-14.2 8-14.2z" fill="#fff"/>
+  <path d="M16.3 23.2a4 4 0 0 0 3.4 4" stroke="#1E9BD7" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>`;
+
+// Сцена мойки из сайта: бокс, джип в пене, керхер со струёй
+function heroScene() {
+  const suv = "M6 36C6 30 9 27 14 26L26 24 34 10C35 8 37 7 40 7H94C98 7 100 9 101 12L106 25C111 26 114 29 114 34V38C114 40 113 41 111 41H9C7 41 6 40 6 38Z";
+  const drops = [[334, 300, 0], [346, 322, .5], [322, 336, 1], [360, 345, .3], [470, 300, .8], [520, 316, 1.2], [420, 330, .6]]
+    .map(([x, y, d]) => `<circle class="drop" cx="${x}" cy="${y}" r="2.6" fill="#BFEAFF" style="animation-delay:${d}s"/>`).join("");
+  const suds = [[362, 238, 9], [378, 231, 11], [396, 233, 9], [414, 228, 12], [434, 231, 10], [452, 227, 12], [472, 231, 10],
+    [490, 229, 11], [508, 232, 9], [526, 236, 10], [543, 240, 8], [288, 289, 8], [304, 286, 10], [320, 290, 8], [276, 294, 6],
+    [560, 262, 7], [566, 280, 6], [545, 300, 5]]
+    .map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" style="animation-delay:${(i % 5) * .4}s"/>`).join("");
+  return `<svg viewBox="0 0 640 440" width="100%">
+    <defs>
+      <linearGradient id="hgBay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4E70"/><stop offset="1" stop-color="#143852"/></linearGradient>
+      <linearGradient id="hgCar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#9ED4EE"/></linearGradient>
+      <linearGradient id="hgSpray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2F6FF" stop-opacity=".95"/><stop offset="1" stop-color="#BFEAFF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hgYellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#F0B400"/></linearGradient>
+    </defs>
+    <path d="M50 380V150Q50 96 104 96H536Q590 96 590 150V380Z" fill="url(#hgBay)"/>
+    <path d="M50 380V150Q50 96 104 96H536Q590 96 590 150V380" fill="none" stroke="#2A6189" stroke-width="10"/>
+    <g fill="#5BC4EA" opacity=".4"><rect x="120" y="124" width="90" height="6" rx="3"/><rect x="275" y="124" width="90" height="6" rx="3"/><rect x="430" y="124" width="90" height="6" rx="3"/></g>
+    <rect x="220" y="72" width="200" height="46" rx="13" fill="#FFC72C"/>
+    <text x="320" y="102" text-anchor="middle" font-family="Rubik, sans-serif" font-weight="800" font-size="20" fill="#0F2A3F">АВТОМОЙКА</text>
+    <rect x="16" y="372" width="608" height="60" rx="12" fill="#0A1E2F"/>
+    <line x1="40" y1="402" x2="600" y2="402" stroke="#FFC72C" stroke-width="4" stroke-dasharray="26 18" opacity=".45"/>
+    <ellipse cx="430" cy="376" rx="200" ry="10" fill="#5BC4EA" opacity=".22"/>
+    <g transform="translate(250 222) scale(3)">
+      <path d="${suv}" fill="url(#hgCar)"/>
+      <path d="M38 11 32 24H60V11Z" fill="#17425F"/><path d="M64 11V24H102L98 13C97.5 11.7 96.5 11 95 11Z" fill="#17425F"/>
+      <path d="M44 11h6l-6 13h-6zM70 11h5l-5 13h-5z" fill="#fff" opacity=".13"/>
+      <path d="M62 24v15M33.5 24.5l-1 14" stroke="#7FB8D6" stroke-width=".7"/>
+      <path d="M6.5 27.5h5.5v3.5H6.2z" fill="#FFE08A"/><rect x="109.5" y="26" width="4.5" height="6" rx="1.5" fill="#FF6B6B"/>
+      <path d="M6 36h108v2a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#7DBEDD"/>
+      <circle cx="30" cy="41" r="9" fill="#0B1824"/><circle cx="30" cy="41" r="5" fill="#9FB3C4"/>
+      <circle cx="92" cy="41" r="9" fill="#0B1824"/><circle cx="92" cy="41" r="5" fill="#9FB3C4"/>
+    </g>
+    <g class="suds" fill="#fff" stroke="#D2EEFB" stroke-width="1.5">${suds}</g>
+    <path d="M128 296V248Q128 236 116 236H102" stroke="#2B3440" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <rect x="40" y="288" width="98" height="72" rx="16" fill="url(#hgYellow)"/>
+    <rect x="54" y="314" width="44" height="24" rx="6" fill="#2B3440"/><rect x="59" y="319" width="20" height="5" rx="2" fill="#5BC4EA"/>
+    <circle cx="116" cy="326" r="10" fill="#2B3440"/><circle cx="116" cy="326" r="4" fill="#FFC72C"/>
+    <rect x="34" y="352" width="110" height="15" rx="7.5" fill="#2B3440"/>
+    <circle cx="60" cy="370" r="13" fill="#161D25"/><circle cx="120" cy="370" r="13" fill="#161D25"/>
+    <path d="M138 336C168 386 214 370 186 314" stroke="#161D25" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M178 302l13-7 7 18-10 5z" fill="#2B3440"/>
+    <path d="M186 298 228 270" stroke="#3A4550" stroke-width="6" stroke-linecap="round"/>
+    <path d="M226 271l8-5" stroke="#FFC72C" stroke-width="8" stroke-linecap="round"/>
+    <path class="spray" d="M234 266 330 236 340 322Z" fill="url(#hgSpray)"/>
+    <g stroke="#E8F8FF" stroke-width="3" stroke-linecap="round" fill="none">
+      <path class="jet2" d="M236 266 326 244"/><path class="jet2" d="M236 267 334 282" style="animation-delay:.15s"/><path class="jet2" d="M236 268 336 314" style="animation-delay:.3s"/>
+    </g>
+    ${drops}
+  </svg>`;
+}
+
+// Подставляем куски разметки
+const stage = document.getElementById("stage");
+stage.innerHTML = stage.innerHTML
+  .replace("${RINGS}", "<i></i>".repeat(11))
+  .replace("${KEYS}", Array.from({ length: 16 }, (_, i) => `<i class="${i % 4 === 3 ? "o" : ""}"></i>`).join(""))
+  .replace("${LOGO}", logoSvg("lgBig"))
+  .replace("${LOGO_S}", `<span style="width:84px;height:84px;display:block">${logoSvg("lgSmall")}</span>`)
+  .replaceAll("${I_CHECK}", svgI(P.check, 34, 3))
+  .replace("${I_CHECK_BIG}", svgI(P.check, 40, 3))
+  .replace("${I_CHECK_STAMP}", svgI(P.check, 64, 3.2))
+  .replace("${I_CHART}", svgI(P.chart, 52))
+  .replace("${I_CHART_S}", `<span style="color:#1E9BD7">${svgI(P.chart, 44)}</span>`)
+  .replace("${I_WALLET}", svgI(P.wallet, 52))
+  .replace("${I_RECEIPT}", svgI(P.receipt, 52))
+  .replace("${I_HOME}", svgI(P.home, 52))
+  .replace("${I_ARROW}", svgI(P.arrow, 44, 3))
+  .replace("${HERO}", heroScene());
+
+// ===================== Движок анимации =====================
+const $ = (id) => document.getElementById(id);
+const E = {
+  lin: (p) => p,
+  out: (p) => 1 - Math.pow(1 - p, 3),
+  in: (p) => p * p * p,
+  inout: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  back: (p) => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); },
+};
+const iv = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+// Значение по ключевым точкам: [[время, значение, сглаживание], ...]
+function K(t, keys) {
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) {
+    const [t1, v1, e] = keys[i];
+    if (t <= t1) {
+      const [t0, v0] = keys[i - 1];
+      return v0 + (v1 - v0) * E[e || "out"](iv(t, t0, t1));
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+function tf(el, { x = 0, y = 0, s = 1, r = 0, rx = 0, ry = 0, o }) {
+  el.style.transform = `translate3d(${x}px,${y}px,0) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;
+  if (o !== undefined) el.style.opacity = o;
+}
+// Появление: снизу/сбоку, с масштабом, и (необязательно) исчезновение
+function enter(el, t, t0, o = {}) {
+  const d = o.dur ?? 0.55;
+  const p = E[o.ease || "out"](iv(t, t0, t0 + d));
+  let op = iv(t, t0, t0 + d * 0.5);
+  let x = (o.x || 0) * (1 - p), y = (o.y ?? 70) * (1 - p), s = 1 + ((o.s ?? 1) - 1) * (1 - p), r = (o.r || 0) * (1 - p);
+  if (o.out !== undefined) {
+    const q = E.in(iv(t, o.out, o.out + (o.outDur || 0.35)));
+    op *= 1 - q; y += (o.outY ?? -50) * q; s *= 1 - 0.06 * q;
+  }
+  tf(el, { x, y, s, r, o: op });
+}
+const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+
+// Псевдослучайные числа (одинаковые при каждом рендере)
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+// Пузыри
+function makeBubbles(box, n) {
+  const list = [];
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement("span");
+    el.className = "bub";
+    const size = 18 + rnd() * 70;
+    el.style.width = el.style.height = size + "px";
+    box.appendChild(el);
+    list.push({ el, x: rnd() * 1080, v: 160 + rnd() * 260, ph: rnd() * 6.28, off: rnd() * 2200 });
+  }
+  return (t) => list.forEach((b) => {
+    const y = 2000 - ((t * b.v + b.off) % 2200);
+    tf(b.el, { x: b.x + Math.sin(t * 1.6 + b.ph) * 26, y });
+  });
+}
+const bub3 = makeBubbles($("bub3"), 26);
+const bub7 = makeBubbles($("bub7"), 30);
+
+// Пена для перехода: сетка больших кругов, которые закрывают весь экран
+const blobs = [];
+for (let r = 0; r < 11; r++) {
+  for (let c = 0; c < 6; c++) {
+    const el = document.createElement("div");
+    el.className = "blob";
+    const size = 300 + rnd() * 140;
+    const x = c * 205 - 40 + rnd() * 60, y = r * 195 - 60 + rnd() * 60;
+    Object.assign(el.style, { width: size + "px", height: size + "px", left: x - size / 2 + 100 + "px", top: y - size / 2 + 100 + "px" });
+    $("blobs").appendChild(el);
+    const dist = Math.hypot(x - 330, y - 1525);
+    blobs.push({ el, tin: 3.5 + (dist / 1900) * 0.7, tout: 4.45 + rnd() * 0.45 });
+  }
+}
+
+// Буквы логотипа по одной
+$("s3title").innerHTML = [..."Мойка"].map((ch) => `<span class="ch">${ch}</span>`).join("") +
+  [..."Учёт"].map((ch) => `<span class="ch b">${ch}</span>`).join("");
+const letters = [...document.querySelectorAll("#s3title .ch")];
+
+// Столбики графика
+const BAR_H = [38, 52, 45, 60, 48, 70, 66, 55, 72, 64, 80, 74, 88, 100];
+$("bars6").innerHTML = BAR_H.map((h) => `<i style="height:${h}%"></i>`).join("");
+const bars6 = [...document.querySelectorAll("#bars6 i")];
+
+if (CONFIG.contact) $("contact").textContent = CONFIG.contact;
+
+// ===================== Телефон: координаты из настоящих скриншотов =====================
+const B = window.BOXES;
+const KS = 600 / 390;   // экран 390px -> 600px в ролике
+let TOP_H = 0, NAV_H = 0, SCROLL_A = 0, SCROLL_B = 0;
+
+function setupPhone() {
+  TOP_H = $("topA").offsetHeight;
+  NAV_H = $("navA").offsetHeight;
+  $("sc1").style.top = TOP_H + "px";
+  SCROLL_A = B.chip.y - 85;   // видно и мойщиков, и услуги
+  SCROLL_B = B.recCardAfter.y - 120;
+  const place = (el, bx, pad = 0) => Object.assign(el.style, {
+    left: bx.x * KS - pad + "px", top: bx.y * KS - pad + "px", width: bx.w * KS + pad * 2 + "px", height: bx.h * KS + pad * 2 + "px",
+  });
+  place($("ring1"), B.chip, 6);
+  place($("ring2"), B.service, 6);
+  const center = (bx) => [(bx.x + bx.w / 2) * KS, (bx.y + bx.h / 2) * KS];
+  [["rip1", B.chip], ["rip2", B.service]].forEach(([id, bx]) => {
+    const [cx, cy] = center(bx);
+    Object.assign($(id).style, { left: cx + "px", top: cy + "px" });
+  });
+  $("toast").style.bottom = NAV_H + 24 + "px";
+  $("toastText").textContent = `Записано: ${B.serviceName} · ${B.washerName} · ${B.servicePrice}`;
+  $("fly").textContent = "+" + B.servicePrice;
+
+  // Подписи над чипом и услугой — в координатах сцены (телефон стоит на месте)
+  const toStage = (bx) => {
+    const [cx, cy] = center(bx);
+    return [220 + 20 + cx, 520 + 20 + TOP_H + cy - SCROLL_A * KS - (bx.h * KS) / 2];
+  };
+  [["lab1", B.chip], ["lab2", B.service]].forEach(([id, bx]) => {
+    const [sx, sy] = toStage(bx);
+    const el = $(id);
+    Object.assign(el.style, { left: sx - el.offsetWidth / 2 + "px", top: sy - el.offsetHeight - 50 + "px" });
+  });
+  const [fx, fy] = toStage(B.service);
+  Object.assign($("fly").style, { left: fx - 120 + "px", top: fy - 60 + "px" });
+}
+
+// ===================== Сцены и время =====================
+const SCENES = [["s1", 0, 4.45], ["s3", 4.4, 7.15], ["s4", 7.0, 14.8], ["s5", 14.3, 19.8], ["s6", 19.3, 24.85], ["s7", 24.25, 31]];
+
+function seek(t) {
+  for (const [id, a, b] of SCENES) $(id).style.display = t >= a && t < b ? "block" : "none";
+  $("foam").style.display = t >= 3.15 && t < 5.1 ? "block" : "none";
+  $("s6edge").style.display = t >= 19.3 && t < 19.9 ? "block" : "none";
+
+  // Анимации из CSS (струя, капли) — перематываем на нужное время
+  document.getAnimations().forEach((a) => { a.pause(); a.currentTime = t * 1000; });
+
+  // ---------- 1. Тетрадка (0 – 4.4) ----------
+  if (t < 4.5) {
+    enter($("hk1"), t, 0.1, { y: -60 });
+    enter($("hk2"), t, 0.6, { y: 0, s: 2.4, ease: "back", dur: 0.45, r: -6 });
+    $("hk2").style.transform += " rotate(-2deg)";
+    ["nl0", "nl1", "nl2", "nl3", "nl4"].forEach((id, i) => {
+      const p = iv(t, 0.35 + i * 0.42, 0.75 + i * 0.42);
+      $(id).style.clipPath = `inset(-20px ${100 - p * 100}% -20px 0)`;
+      $(id).style.opacity = p > 0 ? 1 : 0;
+    });
+    enter($("calc"), t, 1.0, { y: 500, r: 25, dur: 0.6 });
+    $("calc").style.transform += " rotate(10deg)";
+    enter($("st1"), t, 2.4, { y: 0, s: 2.6, dur: 0.22, ease: "in" });
+    $("st1").style.transform += " rotate(-14deg)";
+    enter($("st2"), t, 2.8, { y: 0, s: 2.6, dur: 0.22, ease: "in" });
+    $("st2").style.transform += " rotate(9deg)";
+    tf($("note"), { r: -3 });
+    const shake = (a) => (t > a && t < a + 0.35 ? Math.sin((t - a) * 90) * 18 * (1 - (t - a) / 0.35) : 0);
+    tf($("s1cam"), { x: shake(2.4) + shake(2.8), y: shake(2.42) * 0.6, s: 1 + 0.08 * E.inout(iv(t, 0, 3.4)) });
+  }
+
+  // ---------- Струя и пена (3.2 – 5.1) ----------
+  if (t >= 3.15 && t < 5.1) {
+    const g = E.out(iv(t, 3.15, 3.5)) * (1 - E.in(iv(t, 4.2, 4.45)));
+    tf($("gunG"), { x: -420 * (1 - g), y: 420 * (1 - g) });
+    const jetOn = iv(t, 3.42, 3.62) * (1 - iv(t, 4.2, 4.4));
+    $("jet").style.transform = `rotate(${K(t, [[3.45, -62], [4.3, -12, "inout"]])}deg) scaleX(${jetOn})`;
+    $("jet").style.opacity = jetOn;
+    for (const b of blobs) {
+      const pin = E.back(iv(t, b.tin, b.tin + 0.28));
+      const pout = E.in(iv(t, b.tout, b.tout + 0.3));
+      b.el.style.transform = `scale(${Math.max(0, pin * (1 - pout))})`;
+    }
+  }
+
+  // ---------- 3. Логотип (4.4 – 7.1) ----------
+  if (t >= 4.4 && t < 7.15) {
+    bub3(t);
+    enter($("s3logo"), t, 4.75, { y: 0, s: 0.2, ease: "back", dur: 0.6, r: -40 });
+    letters.forEach((el, i) => enter(el, t, 5.0 + i * 0.05, { y: 120, ease: "back", dur: 0.45 }));
+    enter($("s3tag"), t, 5.65, { y: 50 });
+    enter($("s3pills"), t, 6.0, { y: 50 });
+    const z = E.in(iv(t, 6.8, 7.15));
+    tf($("s3"), { s: 1 + z * 0.8, o: 1 - z });
+  }
+
+  // ---------- 4. Телефон (7.0 – 14.8) ----------
+  if (t >= 7.0 && t < 14.8) {
+    const zin = E.out(iv(t, 7.0, 7.4));
+    $("s4").style.opacity = zin;
+    enter($("cap1"), t, 7.15, { y: 60, out: 10.5 });
+    enter($("cap2"), t, 10.75, { y: 60, out: 11.35 });
+    enter($("cap3"), t, 11.55, { y: 60, out: 12.75 });
+    enter($("cap4"), t, 12.95, { y: 60 });
+
+    // телефон влетает снизу, потом отъезжает влево
+    const pin = E.out(iv(t, 7.0, 7.85));
+    const mv = E.inout(iv(t, 12.7, 13.4));
+    tf($("ph1"), { y: 1000 * (1 - pin), rx: 28 * (1 - pin), s: (0.9 + 0.1 * pin) * (1 - 0.14 * mv), x: -190 * mv, ry: 14 * mv, o: 1 - 0.3 * mv });
+    tf($("ph2"), { x: 900 - 730 * mv, ry: -14 * mv + (1 - mv) * -30, s: 0.88, o: mv });
+
+    // прокрутка экрана
+    const sc = K(t, [[7, SCROLL_A], [11.0, SCROLL_A], [12.4, SCROLL_B, "inout"]]);
+    $("sc1").style.transform = `translateY(${-sc * KS}px)`;
+    $("shB").style.opacity = iv(t, 9.85, 10.05);
+
+    // палец: к мойщику, нажатие, к услуге, нажатие
+    const [c1x, c1y] = [(B.chip.x + B.chip.w / 2) * KS, (B.chip.y + B.chip.h / 2) * KS];
+    const [c2x, c2y] = [(B.service.x + B.service.w / 2) * KS, (B.service.y + B.service.h / 2) * KS];
+    const tx = K(t, [[7.9, 560], [8.5, c1x, "inout"], [9.05, c1x], [9.5, c2x, "inout"]]);
+    const ty = K(t, [[7.9, (SCROLL_A + 700) * KS], [8.5, c1y, "inout"], [9.05, c1y], [9.5, c2y, "inout"]]);
+    const press = (a) => (t > a - 0.08 && t < a + 0.15 ? 0.78 : 1);
+    tf($("tap"), { x: tx, y: ty, s: press(8.6) * press(9.6), o: iv(t, 7.9, 8.1) * (1 - iv(t, 10.1, 10.3)) });
+    const rip = (el, a) => { const p = iv(t, a, a + 0.55); tf(el, { s: 0.3 + p * 1.6, o: p > 0 && p < 1 ? 0.8 * (1 - p) : 0 }); };
+    rip($("rip1"), 8.6);
+    rip($("rip2"), 9.6);
+    enter($("ring1"), t, 8.6, { y: 0, s: 1.15, dur: 0.3, out: 10.6 });
+    enter($("ring2"), t, 9.6, { y: 0, s: 1.15, dur: 0.3, out: 10.6 });
+    enter($("lab1"), t, 8.62, { y: 40, s: 0.6, ease: "back", dur: 0.4, out: 10.45 });
+    enter($("lab2"), t, 9.62, { y: 40, s: 0.6, ease: "back", dur: 0.4, out: 10.45 });
+    enter($("toast"), t, 9.9, { y: 120, ease: "back", dur: 0.45, out: 11.2, outY: 80 });
+
+    // «+70 сом.» вылетает вверх
+    const fp = E.out(iv(t, 10.0, 10.8));
+    tf($("fly"), { x: 260 * fp, y: -700 * fp, s: 0.5 + fp * 0.9, r: -8 * fp, o: iv(t, 10.0, 10.1) * (1 - iv(t, 11.0, 11.3)) });
+  }
+
+  // ---------- 5. Расчёт (14.3 – 19.8) ----------
+  if (t >= 14.3 && t < 19.8) {
+    const up = E.out(iv(t, 14.3, 14.75));
+    tf($("s5"), { y: 1920 * (1 - up) });
+    $("s5").style.borderRadius = `${60 * (1 - up)}px ${60 * (1 - up)}px 0 0`;
+    enter($("t51"), t, 14.6);
+    enter($("t52"), t, 14.75);
+    enter($("totalCard"), t, 14.85, { y: 80 });
+    const cp = E.out(iv(t, 15.0, 16.0));
+    $("cntTotal").textContent = fmt(1310 * cp);
+    $("cntCars").textContent = Math.round(23 * cp) + " машины";
+    enter($("split"), t, 15.85, { y: 60 });
+    const w = E.inout(iv(t, 16.0, 16.6)), a = E.inout(iv(t, 16.2, 16.8));
+    $("spW").style.width = 60 * w + "%";
+    $("spA").style.width = 40 * a + "%";
+    $("cntW").textContent = fmt(786 * w) + " сом.";
+    $("cntA").textContent = fmt(524 * a) + " сом.";
+    ["r1", "r2", "r3"].forEach((id, i) => enter($(id), t, 16.8 + i * 0.3, { x: 700, y: 0, ease: "back", dur: 0.5 }));
+    enter($("okStamp"), t, 18.3, { y: 0, s: 2.4, ease: "in", dur: 0.2 });
+    $("okStamp").style.transform += " rotate(-4deg)";
+  }
+
+  // ---------- 6. Возможности (19.3 – 24.85) ----------
+  if (t >= 19.3 && t < 24.85) {
+    const wp = E.inout(iv(t, 19.3, 19.8));
+    const a = 140 - wp * 180;
+    $("s6").style.clipPath = `polygon(${a}% 0, 100% 0, 100% 100%, ${a - 40}% 100%)`;
+    $("s6edge").style.clipPath = `polygon(${a - 6}% 0, 100% 0, 100% 100%, ${a - 46}% 100%)`;
+    enter($("e6"), t, 19.6);
+    enter($("t6"), t, 19.7);
+    ["f1", "f2", "f3", "f4"].forEach((id, i) =>
+      enter($(id), t, 19.8 + i * 0.4, { y: 260, r: i % 2 ? 12 : -12, s: 0.7, ease: "back", dur: 0.55 }));
+    enter($("chart6"), t, 21.2, { y: 200 });
+    bars6.forEach((el, i) => { el.style.transform = `scaleY(${E.back(iv(t, 21.4 + i * 0.07, 21.8 + i * 0.07))})`; });
+    $("cnt6").textContent = "+" + Math.round(32 * E.out(iv(t, 21.5, 22.6))) + "%";
+    tf($("s6"), { s: 1 + 0.04 * E.inout(iv(t, 22.6, 24.3)) });
+  }
+
+  // ---------- 7. Призыв (24.25 – 30) ----------
+  if (t >= 24.25) {
+    const r = E.inout(iv(t, 24.25, 24.8)) * 2400;
+    $("s7").style.clipPath = `circle(${r}px at 540px 1100px)`;
+    bub7(t);
+    enter($("k1"), t, 24.7, { y: 0, s: 2.6, ease: "in", dur: 0.22 });
+    enter($("k2"), t, 25.0, { y: 0, s: 2.6, ease: "in", dur: 0.22 });
+    $("shine7").style.setProperty("--sx", K(t, [[25.4, -60], [26.0, 160, "inout"], [28.0, 160], [28.6, 360, "inout"]]) + "%");
+    enter($("sub7"), t, 25.5);
+    enter($("s7scene"), t, 25.25, { y: 300, dur: 0.7 });
+    const pulse = t > 26.6 ? 1 + 0.035 * Math.sin((t - 26.6) * 6.2) : 1;
+    enter($("cta"), t, 26.2, { y: 120, s: 0.6, ease: "back" });
+    $("cta").style.transform += ` scale(${pulse})`;
+    enter($("contact"), t, 26.5);
+    enter($("s7logo"), t, 26.6);
+  }
+}
+window.seek = seek;
+
+// ===================== Запуск =====================
+async function init() {
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((im) => im.decode().catch(() => {})));
+  setupPhone();
+  seek(0);
+  window.ready = true;
+  if (window.__RENDER) return;
+
+  // Просмотр в браузере: подгоняем под окно и играем со звуком
+  const fit = () => {
+    const k = Math.min(innerWidth / 1080, innerHeight / 1920);
+    stage.style.transform = `scale(${k})`;
+    document.body.style.cssText = `width:${1080 * k}px;height:${1920 * k}px;margin:0 auto`;
+  };
+  fit();
+  addEventListener("resize", fit);
+  const audio = new Audio("music.wav");
+  const btn = document.createElement("div");
+  btn.id = "play";
+  btn.textContent = "▶ Смотреть ролик (со звуком)";
+  document.body.appendChild(btn);
+  btn.onclick = () => {
+    btn.remove();
+    audio.currentTime = 0;
+    audio.play();
+    const loop = () => {
+      seek(audio.currentTime);
+      if (!audio.ended) requestAnimationFrame(loop);
+    };
+    loop();
+    audio.onended = () => document.body.appendChild(btn);
+  };
+}
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Статус машины</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      document.documentElement.dataset.theme = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <style>
+    body { padding: 16px; }
+    .pub { max-width: 520px; margin: 0 auto; }
+    .pub h1 { font-size: 26px; margin: 4px 0 2px; }
+    .big-status { font-family: Rubik; font-size: 30px; font-weight: 800; color: var(--blue-d); margin: 6px 0; }
+    .receipt { font-variant-numeric: tabular-nums; }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pub" id="pub"><div class="loader"><span></span></div></main>
+  <script>
+    // Страница клиента: статус машины в очереди и электронный чек. Без входа — по секретной ссылке.
+    const token = new URLSearchParams(location.search).get("t") || "";
+    const printMode = new URLSearchParams(location.search).has("print");
+    const root = document.getElementById("pub");
+    const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const money = (n) => Number(n || 0).toLocaleString("ru-RU") + " сом.";
+    const time = (s) => new Date(s).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+
+    async function load() {
+      const res = await fetch("/api/public/orders/" + encodeURIComponent(token));
+      if (!res.ok) {
+        root.innerHTML = `<section class="card"><h1>Заказ не найден</h1><p class="muted">Проверьте ссылку или спросите на мойке.</p></section>`;
+        return false;
+      }
+      const o = await res.json();
+      const active = !["done", "cancelled"].includes(o.status);
+      root.innerHTML = `
+        <section class="card">
+          <div class="eyebrow">${esc(o.wash_name)}</div>
+          <h1>Заказ №${o.number}${o.car_number ? " · " + esc(o.car_number) : ""}</h1>
+          <div class="big-status">${esc(o.status_label)}</div>
+          ${o.status === "cancelled" ? "" : `<div class="steps">${o.steps.map((s) =>
+            `<button class="${s.done ? "done" : ""} ${s.status === o.status ? "now" : ""}" disabled>${esc(s.label)}</button>`).join("")}</div>`}
+          ${o.queue_position === 1 ? `<p><b>Вы следующий</b> — скоро начнём.</p>` : ""}
+          ${o.queue_position > 1 ? `<p>Перед вами в очереди: <b>${o.queue_position - 1}</b>${o.eta_minutes ? ` · начнут примерно через <b>${o.eta_minutes} мин</b>` : ""}</p>` : ""}
+          ${o.status === "ready" ? `<p class="cash-ok">Машина готова — можно забирать!</p>` : ""}
+          ${active ? `<p class="muted no-print" style="font-size:13px">Страница обновляется сама.</p>` : ""}
+        </section>
+        <section class="card receipt">
+          <div class="card-head"><h2>Электронный чек</h2><span class="muted" style="font-size:13px">${time(o.created_at)}</span></div>
+          <div class="cash-box">
+            ${o.items.map((i) => `<div class="cash-line"><span>${esc(i.name)}</span><b>${i.list_price !== i.price ? `<s class="muted">${money(i.list_price)}</s> ` : ""}${money(i.price)}</b></div>`).join("")}
+            ${o.discount ? `<div class="cash-line"><span>Скидка</span><b>−${money(o.discount)}</b></div>` : ""}
+            <div class="cash-line total"><span>Итого</span><b>${money(o.total)}</b></div>
+            ${o.payments.map((p) => `<div class="cash-line"><span>${p.amount < 0 ? "Возврат" : "Оплата"} · ${esc(p.method)}</span><b>${money(p.amount)}</b></div>`).join("")}
+            <div class="cash-line"><span>${esc(o.payment_label)}</span><b>${o.balance > 0 ? "к оплате " + money(o.balance) : "✓"}</b></div>
+          </div>
+          <p class="muted" style="font-size:13px">${esc(o.wash_name)}${o.wash_address ? " · " + esc(o.wash_address) : ""}${o.wash_phone ? " · " + esc(o.wash_phone) : ""}</p>
+          <button class="btn btn-ghost btn-sm no-print" onclick="print()">Распечатать / сохранить PDF</button>
+        </section>`;
+      return active;
+    }
+
+    load().then((active) => {
+      if (printMode) setTimeout(() => print(), 300);
+      else if (active) setInterval(load, 20000);
+    });
+  </script>
+</body>
+</html>

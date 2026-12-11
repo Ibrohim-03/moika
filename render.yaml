@@ -1,0 +1,37 @@
+# Настройки для хостинга Render.com (Blueprint)
+services:
+  - type: web
+    name: moika-uchet
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # seed.py --if-demo создаёт демо-данные ТОЛЬКО если DEMO_MODE=1 (для показа клиентам).
+    # Суперадмин берётся из переменных SUPERADMIN_LOGIN / SUPERADMIN_PASSWORD (пароль не попадает в командную строку).
+    startCommand: python seed.py --if-demo && python create_superadmin.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: SUPERADMIN_LOGIN
+        sync: false
+      - key: SUPERADMIN_PASSWORD
+        sync: false
+      # Данные — в PostgreSQL (ниже). Без этой строки — SQLite на временном диске: данные пропадут при перезапуске
+      - key: DATABASE_URL
+        fromDatabase:
+          name: moika-db
+          property: connectionString
+      - key: TIMEZONE
+        value: Asia/Dushanbe
+      # 1 — демо-стенд с выдуманными данными; для настоящей мойки — 0
+      - key: DEMO_MODE
+        value: "0"
+      # Ключ Groq для ИИ-помощника (необязательно)
+      - key: GROQ_API_KEY
+        sync: false
+
+databases:
+  # PostgreSQL — данные не пропадают при перезапуске. Проверьте условия бесплатного тарифа Render
+  # (срок хранения, бэкапы); для настоящей мойки лучше платный план с ежедневными бэкапами.
+  - name: moika-db
+    plan: free

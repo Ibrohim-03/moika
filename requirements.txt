@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy>=2
+pydantic>=2
+pydantic-settings
+pyjwt
+pwdlib[argon2]
+python-multipart
+groq
+tzdata
+psycopg[binary]
+segno
+mcp
